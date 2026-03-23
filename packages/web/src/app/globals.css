@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-bg:           theme('colors.gray.950');
+    --color-surface:      theme('colors.gray.900');
+    --color-surface-2:    theme('colors.gray.800');
+    --color-border:       theme('colors.gray.800');
+    --color-border-soft:  theme('colors.gray.700');
+    --color-text:         theme('colors.gray.100');
+    --color-text-muted:   theme('colors.gray.400');
+    --color-text-subtle:  theme('colors.gray.500');
+    --color-brand:        #1D9E75;
+    --color-brand-dim:    rgba(29, 158, 117, 0.15);
+  }
+
+  body {
+    @apply bg-gray-950 text-gray-100 antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  * {
+    @apply border-gray-800;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar        { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track  { @apply bg-transparent; }
+  ::-webkit-scrollbar-thumb  { @apply bg-gray-700 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-gray-600; }
+}
+
+@layer components {
+  .log-container    { @apply font-mono text-xs leading-relaxed; }
+  .log-line-info    { @apply text-gray-300; }
+  .log-line-warn    { @apply text-yellow-400; }
+  .log-line-error   { @apply text-red-400; }
+  .log-line-success { color: #28bf8e; }
+  .log-line-dim     { @apply text-gray-500; }
+}

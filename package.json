@@ -1,0 +1,41 @@
+{
+  "name": "mxdev",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Ship infrastructure. Not YAML.",
+  "workspaces": [
+    "packages/types",
+    "packages/api",
+    "packages/worker",
+    "packages/web",
+    "packages/adapters/aws",
+    "packages/adapters/gcp",
+    "packages/adapters/azure",
+    "packages/adapters/aliyun",
+    "packages/engines/terraform",
+    "packages/engines/ansible",
+    "packages/infracost",
+    "packages/vault",
+    "packages/cli"
+  ],
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "db:migrate": "npm run db:migrate --workspace=packages/api",
+    "db:seed": "npm run db:seed --workspace=packages/api",
+    "clean": "turbo run clean && rm -rf node_modules"
+  },
+  "devDependencies": {
+    "turbo": "^2.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^1.6.0"
+  },
+  "packageManager": "npm@10.9.2",
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  }
+}

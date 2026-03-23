@@ -1,0 +1,35 @@
+{
+  "name": "@mxdev/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/server.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx watch --env-file=.env.local src/server.ts",
+    "start": "node --env-file=.env.local dist/server.js",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "db:migrate": "tsx --env-file=.env.local src/db/migrate.ts",
+    "db:seed": "tsx --env-file=.env.local src/db/seed.ts",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@mxdev/types": "*",
+    "@mxdev/vault": "*",
+    "fastify": "^4.27.0",
+    "@fastify/cors": "^9.0.1",
+    "zod": "^3.23.0",
+    "pg-boss": "^10.1.0",
+    "postgres": "^3.4.4",
+    "jose": "^5.4.0",
+    "pino": "^9.2.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.15.0",
+    "typescript": "^5.4.0",
+    "vitest": "^1.6.0",
+    "supertest": "^7.0.0",
+    "@types/supertest": "^6.0.2"
+  }
+}

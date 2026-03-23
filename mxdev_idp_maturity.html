@@ -1,0 +1,83 @@
+<html>
+<style>
+.area { margin-bottom: 18px; }
+.area-title { font-size: 13px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 8px; padding-bottom: 4px; border-bottom: 1px solid var(--color-border-tertiary); }
+.items { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.item { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; color: var(--color-text-secondary); line-height: 1.4; }
+.dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 3px; }
+.p1  { background: #1D9E75; }
+.p2  { background: #EF9F27; }
+.p3  { background: #888780; }
+</style>
+<div style="padding: 4px 0;">
+  <div style="display:flex;gap:16px;margin-bottom:16px;font-size:11px;color:var(--color-text-secondary);">
+    <span style="display:flex;align-items:center;gap:5px;"><span class="dot p1"></span> Phase 1</span>
+    <span style="display:flex;align-items:center;gap:5px;"><span class="dot p2"></span> Phase 2</span>
+    <span style="display:flex;align-items:center;gap:5px;"><span class="dot p3"></span> Phase 3+</span>
+  </div>
+
+  <div class="area">
+    <div class="area-title">Security & credentials</div>
+    <div class="items">
+      <div class="item"><span class="dot p1"></span>Vault / envelope encryption for keys</div>
+      <div class="item"><span class="dot p1"></span>Credentials never in logs or API responses</div>
+      <div class="item"><span class="dot p1"></span>Per-action audit log (append-only)</div>
+      <div class="item"><span class="dot p2"></span>IAM role assumption (no long-lived keys)</div>
+      <div class="item"><span class="dot p2"></span>Credential rotation + expiry warnings</div>
+      <div class="item"><span class="dot p2"></span>Least-privilege IAM policy generator</div>
+    </div>
+  </div>
+
+  <div class="area">
+    <div class="area-title">Identity & access</div>
+    <div class="items">
+      <div class="item"><span class="dot p1"></span>Org / Team / Environment RBAC</div>
+      <div class="item"><span class="dot p1"></span>SSO via OIDC / SAML</div>
+      <div class="item"><span class="dot p2"></span>SCIM auto-provisioning</div>
+      <div class="item"><span class="dot p2"></span>MFA enforcement on prod operations</div>
+      <div class="item"><span class="dot p2"></span>Break-glass access with auto-alert</div>
+      <div class="item"><span class="dot p3"></span>SOC 2 Type II certification</div>
+    </div>
+  </div>
+
+  <div class="area">
+    <div class="area-title">Operations & reliability</div>
+    <div class="items">
+      <div class="item"><span class="dot p1"></span>Event-driven async operations</div>
+      <div class="item"><span class="dot p1"></span>State locking (no concurrent applies)</div>
+      <div class="item"><span class="dot p1"></span>Terraform plan diff in UI pre-apply</div>
+      <div class="item"><span class="dot p1"></span>Git snapshot of all generated IaC</div>
+      <div class="item"><span class="dot p2"></span>Drift detection + reconciliation</div>
+      <div class="item"><span class="dot p2"></span>Rollback to previous operation</div>
+      <div class="item"><span class="dot p2"></span>Blast radius calculation</div>
+      <div class="item"><span class="dot p2"></span>Environment promotion workflow</div>
+    </div>
+  </div>
+
+  <div class="area">
+    <div class="area-title">Observability & dx</div>
+    <div class="items">
+      <div class="item"><span class="dot p1"></span>SSE live log stream in browser</div>
+      <div class="item"><span class="dot p1"></span>Operation history per environment</div>
+      <div class="item"><span class="dot p1"></span>Cost estimate pre-apply (Infracost)</div>
+      <div class="item"><span class="dot p2"></span>mxdev health + status page</div>
+      <div class="item"><span class="dot p2"></span>Metrics export (Datadog / Prometheus)</div>
+      <div class="item"><span class="dot p2"></span>Slack / email / PagerDuty notifications</div>
+      <div class="item"><span class="dot p2"></span>Toolchain version pinning per op</div>
+      <div class="item"><span class="dot p3"></span>GitHub PR integration (plan on PR)</div>
+    </div>
+  </div>
+
+  <div class="area">
+    <div class="area-title">Multi-tenancy & governance</div>
+    <div class="items">
+      <div class="item"><span class="dot p1"></span>API-level resource scoping</div>
+      <div class="item"><span class="dot p1"></span>Terraform workspace isolation per env</div>
+      <div class="item"><span class="dot p2"></span>Resource quotas per team / org</div>
+      <div class="item"><span class="dot p2"></span>Worker network isolation per account</div>
+      <div class="item"><span class="dot p3"></span>Data residency controls</div>
+      <div class="item"><span class="dot p3"></span>Policy-as-code (OPA / Sentinel)</div>
+    </div>
+  </div>
+</div>
+</html>

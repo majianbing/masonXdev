@@ -1,0 +1,25 @@
+{
+  "name": "mxdev",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "mxdev": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@mxdev/types": "*",
+    "commander": "^12.1.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.15.0",
+    "typescript": "^5.4.0",
+    "vitest": "^1.6.0"
+  }
+}
