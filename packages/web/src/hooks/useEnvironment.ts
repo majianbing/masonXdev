@@ -11,8 +11,8 @@ export function useEnvironment(envId: string | undefined) {
 }
 
 export function useEnvironments(teamId: string | undefined) {
-  const { data, error, isLoading } = useSWR<Environment[]>(
+  const { data, error, isLoading, mutate } = useSWR<Environment[]>(
     teamId ? `/teams/${teamId}/environments` : null,
   );
-  return { environments: data, error, isLoading };
+  return { environments: data, error, isLoading, mutate };
 }

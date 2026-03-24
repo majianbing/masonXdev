@@ -1,11 +1,13 @@
 'use client';
 
+import { useState } from 'react';
 import { Plus, Server } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Skeleton } from '@/components/ui/Skeleton';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { EnvironmentCard } from '@/components/dashboard/EnvironmentCard';
 import { RecentOperations } from '@/components/dashboard/RecentOperations';
+import { NewEnvironmentDialog } from '@/components/NewEnvironmentDialog';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import { useCurrentUser } from '@/hooks/useCurrentUser';
@@ -13,6 +15,7 @@ import { useEnvironments } from '@/hooks/useEnvironment';
 import type { Environment } from '@mxdev/types';
 
 export default function DashboardPage() {
+  const [dialogOpen, setDialogOpen] = useState(false);
   const router = useRouter();
   const { user, isLoading: userLoading, isAuthenticated } = useCurrentUser();
   const teamId = (user as (typeof user & { teamId?: string }) | undefined)?.teamId;
@@ -22,7 +25,7 @@ export default function DashboardPage() {
       router.replace('/login');
     }
   }, [userLoading, isAuthenticated, router]);
-  const { environments, isLoading } = useEnvironments(teamId);
+  const { environments, isLoading, mutate } = useEnvironments(teamId);
 
   return (
     <div className="p-6 space-y-6">
@@ -33,7 +36,7 @@ export default function DashboardPage() {
             Overview of your environments and recent activity.
           </p>
         </div>
-        <Button variant="primary" size="sm">
+        <Button variant="primary" size="sm" onClick={() => setDialogOpen(true)}>
           <Plus className="w-3.5 h-3.5" />
           New Environment
         </Button>
@@ -55,7 +58,7 @@ export default function DashboardPage() {
             title="No environments yet"
             description="Create an environment to start provisioning cloud resources."
             action={
-              <Button variant="primary" size="sm">
+              <Button variant="primary" size="sm" onClick={() => setDialogOpen(true)}>
                 <Plus className="w-3.5 h-3.5" />
                 Create Environment
               </Button>
@@ -81,6 +84,16 @@ export default function DashboardPage() {
           <RecentOperations />
         </div>
       </section>
+
+      <NewEnvironmentDialog
+        open={dialogOpen}
+        onClose={() => setDialogOpen(false)}
+        teamId={teamId}
+        onCreated={() => {
+          setDialogOpen(false);
+          mutate();
+        }}
+      />
     </div>
   );
 }

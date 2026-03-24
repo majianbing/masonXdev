@@ -175,6 +175,8 @@ export const endpoints = {
   getProviderAccounts: () => api.get<PublicProviderAccount[]>('/provider-accounts'),
   createProviderAccount: (input: CreateProviderAccountInput) =>
     api.post<PublicProviderAccount>('/provider-accounts', input),
+  updateProviderCredential: (accountId: string, credential: Record<string, string>) =>
+    api.post<PublicProviderAccount>(`/provider-accounts/${accountId}/credential`, { credential }),
 
   // Audit log
   getAuditLog: (params?: Record<string, string>) => api.get<AuditLogEntry[]>('/audit-log', params),
